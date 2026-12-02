@@ -17,7 +17,6 @@ namespace ECommerceApp.Controllers
         {
             _userService = userService;
         }
-
         public User GetUser(int id)
         {
             try
