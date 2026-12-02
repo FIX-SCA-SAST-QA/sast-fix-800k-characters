@@ -1,0 +1,13 @@
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/bin/Debug/net6.0/ECommerceApp.deps.json
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/bin/Debug/net6.0/ECommerceApp.dll
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/bin/Debug/net6.0/ECommerceApp.pdb
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/obj/Debug/net6.0/ECommerceApp.csproj.AssemblyReference.cache
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/obj/Debug/net6.0/ECommerceApp.GeneratedMSBuildEditorConfig.editorconfig
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/obj/Debug/net6.0/ECommerceApp.AssemblyInfoInputs.cache
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/obj/Debug/net6.0/ECommerceApp.AssemblyInfo.cs
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/obj/Debug/net6.0/ECommerceApp.csproj.CoreCompileInputs.cache
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/obj/Debug/net6.0/ECommerceApp.sourcelink.json
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/obj/Debug/net6.0/ECommerceApp.dll
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/obj/Debug/net6.0/refint/ECommerceApp.dll
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/obj/Debug/net6.0/ECommerceApp.pdb
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/obj/Debug/net6.0/ref/ECommerceApp.dll

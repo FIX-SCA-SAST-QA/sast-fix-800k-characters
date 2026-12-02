@@ -1,0 +1,9 @@
+/var/folders/s_/kt9_6vtn5fngfh4zwfkvydnw0000gn/T/2627680738908748413/ECommerceApp.dll
+/var/folders/s_/kt9_6vtn5fngfh4zwfkvydnw0000gn/T/2627680738908748413/ECommerceApp.deps.json
+/var/folders/s_/kt9_6vtn5fngfh4zwfkvydnw0000gn/T/2627680738908748413/ECommerceApp.pdb
+/var/folders/s_/kt9_6vtn5fngfh4zwfkvydnw0000gn/T/2627680738908748413/System.Data.SqlClient.dll
+/var/folders/s_/kt9_6vtn5fngfh4zwfkvydnw0000gn/T/2627680738908748413/runtimes/win-arm64/native/sni.dll
+/var/folders/s_/kt9_6vtn5fngfh4zwfkvydnw0000gn/T/2627680738908748413/runtimes/win-x64/native/sni.dll
+/var/folders/s_/kt9_6vtn5fngfh4zwfkvydnw0000gn/T/2627680738908748413/runtimes/win-x86/native/sni.dll
+/var/folders/s_/kt9_6vtn5fngfh4zwfkvydnw0000gn/T/2627680738908748413/runtimes/unix/lib/netcoreapp2.1/System.Data.SqlClient.dll
+/var/folders/s_/kt9_6vtn5fngfh4zwfkvydnw0000gn/T/2627680738908748413/runtimes/win/lib/netcoreapp2.1/System.Data.SqlClient.dll

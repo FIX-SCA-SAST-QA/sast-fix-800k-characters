@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/ECommerceApp.csproj": {}
+  },
+  "projects": {
+    "/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/ECommerceApp.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/ECommerceApp.csproj",
+        "projectName": "ECommerceApp",
+        "projectPath": "/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/ECommerceApp.csproj",
+        "packagesPath": "/Users/pavithraravilla/.nuget/packages/",
+        "outputPath": "/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/sast-fix-independent-class-deletion-case/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/pavithraravilla/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "dependencies": {
+            "System.Data.SqlClient": {
+              "target": "Package",
+              "version": "[4.8.5, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/opt/homebrew/Cellar/dotnet@8/8.0.128/libexec/sdk/8.0.128/RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
