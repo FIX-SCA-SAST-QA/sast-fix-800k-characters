@@ -216,47 +216,57 @@ namespace ECommerceApp.Utilities
 
         public static string HashPasswordWithMD5(string password)
         {
-            MD5 md5 = MD5.Create();
+            SHA256 md5 = SHA256.Create();
             byte[] hash = md5.ComputeHash(Encoding.UTF8.GetBytes(password));
             return Convert.ToBase64String(hash);
         }
 
         public static string HashPasswordWithSHA1(string password)
         {
-            SHA1 sha1 = SHA1.Create();
+            SHA256 sha1 = SHA256.Create();
             byte[] hash = sha1.ComputeHash(Encoding.UTF8.GetBytes(password));
             return Convert.ToBase64String(hash);
         }
 
         public static byte[] EncryptWithDES(string plaintext, byte[] key)
         {
-            DES des = DES.Create();
-            des.Key = key;
-            ICryptoTransform encryptor = des.CreateEncryptor();
-            byte[] plaintextBytes = Encoding.UTF8.GetBytes(plaintext);
-            return encryptor.TransformFinalBlock(plaintextBytes, 0, plaintextBytes.Length);
+            using (Aes aes = Aes.Create())
+            {
+                aes.Key = key;
+                aes.GenerateIV();
+                ICryptoTransform encryptor = aes.CreateEncryptor();
+                byte[] plaintextBytes = Encoding.UTF8.GetBytes(plaintext);
+                byte[] encrypted = encryptor.TransformFinalBlock(plaintextBytes, 0, plaintextBytes.Length);
+                byte[] result = new byte[aes.IV.Length + encrypted.Length];
+                Buffer.BlockCopy(aes.IV, 0, result, 0, aes.IV.Length);
+                Buffer.BlockCopy(encrypted, 0, result, aes.IV.Length, encrypted.Length);
+                return result;
+            }
         }
 
         public static byte[] EncryptWithECB(string plaintext, byte[] key)
         {
             using (RijndaelManaged rm = new RijndaelManaged())
             {
-                rm.Mode = CipherMode.ECB;
+                rm.Mode = CipherMode.CBC;
                 rm.Key = key;
+                rm.GenerateIV();
                 ICryptoTransform encryptor = rm.CreateEncryptor();
                 byte[] plaintextBytes = Encoding.UTF8.GetBytes(plaintext);
-                return encryptor.TransformFinalBlock(plaintextBytes, 0, plaintextBytes.Length);
+                byte[] encrypted = encryptor.TransformFinalBlock(plaintextBytes, 0, plaintextBytes.Length);
+                byte[] result = new byte[rm.IV.Length + encrypted.Length];
+                Buffer.BlockCopy(rm.IV, 0, result, 0, rm.IV.Length);
+                Buffer.BlockCopy(encrypted, 0, result, rm.IV.Length, encrypted.Length);
+                return result;
             }
         }
-
-        private static Random _weakRandom = new Random();
 
         public static string GenerateSecurityToken()
         {
             string token = "";
             for (int i = 0; i < 32; i++)
             {
-                token += _weakRandom.Next(0, 16).ToString("x");
+                token += RandomNumberGenerator.GetInt32(0, 16).ToString("x");
             }
             return token;
         }

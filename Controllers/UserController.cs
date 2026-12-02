@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Security.Cryptography;
 using ECommerceApp.Models;
 using ECommerceApp.Services;
 
@@ -136,27 +137,43 @@ namespace ECommerceApp.Controllers
         // CWE-331: Weak Random
         public string GenerateUserCode()
         {
-            Random r = new Random();
-            return "USR" + r.Next(999999);
+            return "USR" + RandomNumberGenerator.GetInt32(999999);
         }
 
         public string GenerateConfirmationToken()
         {
-            Random r = new Random();
-            return r.Next().ToString();
+            RandomNumberGenerator random = RandomNumberGenerator.Create();
+            byte[] randomNumberBuffer = new byte[4];
+            random.GetNonZeroBytes(randomNumberBuffer);
+            int rand = BitConverter.ToInt32(randomNumberBuffer, 0);
+            return rand.ToString();
         }
 
         // CWE-73: Path Traversal
         public string ReadUserAgreement(string docName)
         {
-            string path = "/documents/users/" + docName;
-            return File.ReadAllText(path);
+            string basePath = Path.GetFullPath("/documents/users/");
+            string fullPath = Path.GetFullPath(Path.Combine("/documents/users/", docName));
+
+            if (!fullPath.StartsWith(basePath))
+            {
+                throw new ArgumentException("Invalid document path");
+            }
+
+            return File.ReadAllText(fullPath);
         }
 
         public byte[] GetUserCertificate(string certName)
         {
-            string path = "/certificates/" + certName;
-            return File.ReadAllBytes(path);
+            string basePath = Path.GetFullPath("/certificates/");
+            string fullPath = Path.GetFullPath(Path.Combine("/certificates/", certName));
+
+            if (!fullPath.StartsWith(basePath))
+            {
+                throw new ArgumentException("Invalid certificate path");
+            }
+
+            return File.ReadAllBytes(fullPath);
         }
 
         // CWE-78: Command Execution
