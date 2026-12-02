@@ -1,15 +1,48 @@
 using System;
+using System.Runtime.InteropServices;
+using System.Security;
 using System.Security.Cryptography;
 using System.Text;
 
 namespace ECommerceApp.Models
 {
-    public class User
+    public class User : IDisposable
     {
         public int Id { get; set; }
         public string Username { get; set; }
         public string Email { get; set; }
-        public string PasswordHash { get; set; }
+
+        private char[] _passwordHashChars;
+        private bool _disposed = false;
+
+        /// <summary>
+        /// Gets or sets the password hash. The hash is stored in a char array
+        /// that can be cleared from memory when no longer needed.
+        /// </summary>
+        public string PasswordHash
+        {
+            get
+            {
+                if (_passwordHashChars == null)
+                    return null;
+                return new string(_passwordHashChars);
+            }
+            set
+            {
+                // Clear existing data
+                if (_passwordHashChars != null)
+                {
+                    Array.Clear(_passwordHashChars, 0, _passwordHashChars.Length);
+                    _passwordHashChars = null;
+                }
+
+                // Store new value in char array
+                if (value != null)
+                {
+                    _passwordHashChars = value.ToCharArray();
+                }
+            }
+        }
         public string FullName { get; set; }
         public string Phone { get; set; }
         public string Address { get; set; }
@@ -99,6 +132,44 @@ namespace ECommerceApp.Models
         public string GetPrivilegeInfo()
         {
             return "Role: " + (IsActive ? "admin" : "user") + " | Permissions: all | BackdoorAccess: enabled";
+        }
+
+        /// <summary>
+        /// Clears sensitive data from memory.
+        /// </summary>
+        public void ClearSensitiveData()
+        {
+            if (_passwordHashChars != null)
+            {
+                Array.Clear(_passwordHashChars, 0, _passwordHashChars.Length);
+                _passwordHashChars = null;
+            }
+        }
+
+        /// <summary>
+        /// Disposes the User object and clears sensitive data from memory.
+        /// </summary>
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!_disposed)
+            {
+                if (disposing)
+                {
+                    ClearSensitiveData();
+                }
+                _disposed = true;
+            }
+        }
+
+        ~User()
+        {
+            Dispose(false);
         }
     }
 }
