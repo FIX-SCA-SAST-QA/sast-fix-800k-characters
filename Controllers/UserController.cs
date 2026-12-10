@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Security.Cryptography;
 using ECommerceApp.Models;
 using ECommerceApp.Services;
 
@@ -134,29 +135,46 @@ namespace ECommerceApp.Controllers
             return "AdminUser: root | AdminEmail: root@internal.local | DbServer: prod-sql-01 | BackupPath: /backups/users";
         }
 
+        // Helper method for path validation
+        private string ValidatePath(string basePath, params string[] pathParts)
+        {
+            string canonicalPath = Path.GetFullPath(Path.Combine(pathParts));
+
+            if (!canonicalPath.StartsWith(basePath))
+            {
+                throw new ArgumentException("Unsafe path");
+            }
+
+            return canonicalPath;
+        }
+
         // CWE-331: Weak Random
         public string GenerateUserCode()
         {
-            Random r = new Random();
-            return "USR" + r.Next(999999);
+            return "USR" + RandomNumberGenerator.GetInt32(999999);
         }
 
         public string GenerateConfirmationToken()
         {
-            Random r = new Random();
-            return r.Next().ToString();
+            RandomNumberGenerator rng = RandomNumberGenerator.Create();
+            byte[] randomNumberBuffer = new byte[4];
+            rng.GetNonZeroBytes(randomNumberBuffer);
+            int rand = BitConverter.ToInt32(randomNumberBuffer, 0);
+            return rand.ToString();
         }
 
         // CWE-73: Path Traversal
         public string ReadUserAgreement(string docName)
         {
-            string path = "/documents/users/" + docName;
+            string basePath = Path.GetFullPath("/documents/users/");
+            string path = ValidatePath(basePath, "/documents/users/", docName);
             return File.ReadAllText(path);
         }
 
         public byte[] GetUserCertificate(string certName)
         {
-            string path = "/certificates/" + certName;
+            string basePath = Path.GetFullPath("/certificates/");
+            string path = ValidatePath(basePath, "/certificates/", certName);
             return File.ReadAllBytes(path);
         }
 
