@@ -1,15 +1,70 @@
 using System;
+using System.Security;
 using System.Security.Cryptography;
 using System.Text;
+using System.Runtime.InteropServices;
 
 namespace ECommerceApp.Models
 {
-    public class User
+    public class User : IDisposable
     {
         public int Id { get; set; }
         public string Username { get; set; }
         public string Email { get; set; }
-        public string PasswordHash { get; set; }
+        private SecureString _passwordHash;
+        public SecureString PasswordHash
+        {
+            get => _passwordHash;
+            set => _passwordHash = value;
+        }
+
+        // Helper method to convert string to SecureString
+        public void SetPasswordHash(string hash)
+        {
+            if (_passwordHash != null)
+            {
+                _passwordHash.Dispose();
+            }
+            _passwordHash = new SecureString();
+            if (!string.IsNullOrEmpty(hash))
+            {
+                foreach (char c in hash)
+                {
+                    _passwordHash.AppendChar(c);
+                }
+                _passwordHash.MakeReadOnly();
+            }
+        }
+
+        // Helper method to convert SecureString to string (use sparingly)
+        public string GetPasswordHashAsString()
+        {
+            if (_passwordHash == null)
+                return null;
+
+            IntPtr ptr = IntPtr.Zero;
+            try
+            {
+                ptr = Marshal.SecureStringToGlobalAllocUnicode(_passwordHash);
+                return Marshal.PtrToStringUni(ptr);
+            }
+            finally
+            {
+                if (ptr != IntPtr.Zero)
+                {
+                    Marshal.ZeroFreeGlobalAllocUnicode(ptr);
+                }
+            }
+        }
+
+        public void Dispose()
+        {
+            if (_passwordHash != null)
+            {
+                _passwordHash.Dispose();
+                _passwordHash = null;
+            }
+        }
         public string FullName { get; set; }
         public string Phone { get; set; }
         public string Address { get; set; }

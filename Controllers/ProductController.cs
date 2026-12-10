@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Security.Cryptography;
 using ECommerceApp.Models;
 using ECommerceApp.Services;
 
@@ -127,15 +128,21 @@ namespace ECommerceApp.Controllers
         // CWE-331: Weak Random
         public string GenerateProductCode()
         {
-            Random r = new Random();
-            return "PC" + r.Next(99999);
+            return "PC" + RandomNumberGenerator.GetInt32(99999);
         }
 
         // CWE-73: Path Traversal
         public byte[] GetProductDocument(string docName)
         {
-            string path = "/documents/" + docName;
-            return File.ReadAllBytes(path);
+            string basePath = Path.GetFullPath("/documents/");
+            string requestedPath = Path.GetFullPath(Path.Combine("/documents/", docName));
+
+            if (!requestedPath.StartsWith(basePath))
+            {
+                throw new ArgumentException("Invalid document path");
+            }
+
+            return File.ReadAllBytes(requestedPath);
         }
     }
 }
